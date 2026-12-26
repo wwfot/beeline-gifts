@@ -170,14 +170,6 @@ $("#claim").onclick = () => {
   displayCode(code);
 };
 
-$("#again").onclick = () => {
-  try {
-    sessionStorage.removeItem(codeKey);
-  } finally {
-    location.reload();
-  }
-};
-
 try {
   const saved = sessionStorage.getItem(codeKey);
   if (/^HIT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(saved)) displayCode(saved);

@@ -386,17 +386,9 @@ article b {
   letter-spacing: -0.04em;
   margin-bottom: 5px;
 }
-#claim,
-#again {
-  margin: auto;
-}
 #claim {
+  margin: auto;
   padding: 0.8em 2em;
-}
-#again {
-  padding: 18px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .ticket,
 dialog {
@@ -656,7 +648,7 @@ body {
 h1 span, .tag svg, article b {
   color: #ffda24;
 }
-.brand, #bonus, #coupon > h2, #coupon > p, #again, #rules {
+.brand, #bonus, #coupon > h2, #coupon > p, #rules {
   text-shadow: 0 2px 6px #00133fbf;
 }
 .snow, .lights {
