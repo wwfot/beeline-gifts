@@ -103,9 +103,14 @@ async function rotate(wheel, duration, audible = true) {
   const disc = wheel.querySelector(".disc");
   const angle = 1800 - 45 * Number(wheel.dataset.index);
   const end = `rotate(${angle}deg)`;
+  if (reduced.matches) {
+    disc.style.transform = end;
+    return;
+  }
+  wheel.classList.add("spinning");
   const animation = disc.animate([{ transform: "rotate(0)" }, { transform: end }], {
-    duration: reduced.matches ? 0 : duration,
-    easing: "cubic-bezier(.15,.55,.13,1)",
+    duration,
+    easing: "cubic-bezier(.23,0,.13,1)",
   });
   let previous = 0;
   function clicks() {
@@ -116,9 +121,11 @@ async function rotate(wheel, duration, audible = true) {
     previous = sector;
     requestAnimationFrame(clicks);
   }
-  if (audible && !reduced.matches) clicks();
+  if (audible) clicks();
   await animation.finished;
   disc.style.transform = end;
+  wheel.classList.remove("spinning");
+  wheel.classList.add("landed");
 }
 
 function show(selector) {
@@ -133,16 +140,26 @@ const spin = $("#spin");
 spin.onclick = async () => {
   spin.disabled = true;
   $("#spin span").textContent = "Крутим…";
-  await rotate(first, 3400);
+  await rotate(first, 4350);
   $("#spin span").textContent = "БОНУС!";
   celebrate();
   await pause(950);
   show("#bonus");
   await pause(450);
-  await Promise.all([rotate(tariff, 3100, false), rotate(sim, 3650)]);
+  await Promise.all([rotate(tariff, 3850, false), rotate(sim, 4500)]);
+  // Keep the wheels in place as the result panel enters the layout.
+  const pair = $("#bonus .pair");
+  const before = pair.getBoundingClientRect().top;
   $("#bonus h2").textContent = "Твои бонусы";
   $("#bonus p").hidden = true;
   $("#results").hidden = false;
+  if (!reduced.matches) {
+    const shift = before - pair.getBoundingClientRect().top;
+    pair.animate([{ transform: `translateY(${shift}px)` }, { transform: "none" }], {
+      duration: 480,
+      easing: "cubic-bezier(.22,1,.36,1)",
+    });
+  }
   celebrate();
   if (!dialog.open) $("#claim").focus({ preventScroll: true });
 };

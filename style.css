@@ -276,6 +276,43 @@ s {
     0 0 0 0.7cqw #ffffff48,
     inset 0 0 2cqw #7341007a;
 }
+/* The light trail rotates with the prize disc and settles under the pointer. */
+.disc::before {
+  content: "";
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(from calc(var(--angle) - 70deg),
+    transparent, #ffae0077 56deg, #fff4ad 92.5deg, transparent 112deg);
+  mask-image: radial-gradient(closest-side, transparent 85%, black 89%, transparent 100%);
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+.spinning .disc::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landed .hub {
+    animation: prize-glow 750ms ease-out;
+  }
+  #bonus:not([hidden]), #results:not([hidden]) {
+    animation: reveal 440ms ease-out both;
+  }
+  #results:not([hidden]) {
+    animation-delay: 180ms;
+  }
+}
+@keyframes prize-glow {
+  35% {
+    transform: scale(1.075);
+    box-shadow: 0 0 2cqw #fff9cb, 0 0 6cqw #ffc400;
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .slice {
   inset: 0;
   display: flex;
