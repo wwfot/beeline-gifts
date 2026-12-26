@@ -1,6 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, reduced.matches ? 50 : ms));
+const cardIndex = 5;
+const bonusIndex = 1;
 const empty = ["cross", "Ничего"];
 const offers = [
   ["globe_with_meridians", "100 ГБ", "интернета"],
@@ -19,12 +21,15 @@ function makeWheel(winner, index) {
   wheel.setAttribute("aria-hidden", "true");
   const prizes = offers.map((item, i) => (i === index ? winner : item));
   // Place an empty sector immediately before the bonus on the opening wheel.
-  if (index === 1) [prizes[2], prizes[3]] = [prizes[3], prizes[2]];
+  if (index === bonusIndex) {
+    [prizes[2], prizes[3]] = [prizes[3], prizes[2]];
+    prizes[cardIndex] = ["orange", "Апельсин"];
+  }
   const slices = prizes
     .map(
       ([image, label, caption], i) => `
-    <div class="slice ${i === index ? "win" : ""}" style="transform:rotate(${i * 45}deg)">
-      <img src="assets/${image}.${image === "cross" || image === "discount" ? "svg" : "png"}" alt="">
+    <div class="slice ${image === "orange" ? "win orange-prize" : i === index ? "win" : ""}" style="transform:rotate(${i * 45}deg)">
+      <img src="assets/${image}.${image === "orange" ? "webp" : image === "cross" || image === "discount" ? "svg" : "png"}" alt="">
       <b>${label}</b>${caption ? `<span>${caption}</span>` : ""}
     </div>`,
     )
@@ -42,12 +47,13 @@ function makeWheel(winner, index) {
   return wheel;
 }
 
-const first = makeWheel(["gift", "БОНУС"], 1);
+const first = makeWheel(["gift", "БОНУС"], bonusIndex);
 const tariff = makeWheel(["gift", "ХИТ"], 5);
 const sim = makeWheel(["mobile_phone", "0 ₽"], 3);
 $("#first").append(first);
 $("#bonus .pair").append(tariff, sim);
 
+$("#card-terms").insertAdjacentHTML("beforeend", $("#cashback").innerHTML);
 const dialog = $("dialog");
 function explain(rules) {
   $("#modal-title").textContent = rules ? "Условия акции" : "Как играть?";
@@ -149,62 +155,119 @@ function show(selector) {
 }
 
 const spin = $("#spin");
-spin.onclick = async () => {
+const codeKey = "beeline-gifts:coupon";
+const outcomeKey = "beeline-gifts:outcome";
+function save(key, value) {
+  try {
+    sessionStorage.setItem(key, value);
+  } catch {
+    // Keep playing without persistence if storage is blocked.
+  }
+}
+
+async function play(outcome) {
+  save(outcomeKey, outcome);
+  const card = outcome === "APL";
   spin.disabled = true;
   $("#spin span").textContent = "Крутим…";
+  first.classList.remove("landed");
+  first.dataset.index = card ? cardIndex : bonusIndex;
+  const disc = first.querySelector(".disc");
+  disc.style.transform = "";
+  disc.style.setProperty("--angle", (first.dataset.index * 45 - 22.5) + "deg");
+  show("#home");
   await rotate(first, 5050);
-  $("#spin span").textContent = "БОНУС!";
+  $("#spin span").textContent = card ? "Апельсин!" : "БОНУС!";
   celebrate();
   await pause(950);
+  if (card) {
+    show("#orange");
+    return;
+  }
   show("#bonus");
   await pause(450);
   await Promise.all([rotate(tariff, 3850, false), rotate(sim, 4500)]);
+  revealBonus(true);
+  celebrate();
+  if (!dialog.open) $("#claim").focus({ preventScroll: true });
+}
+
+function revealBonus(animate) {
   // Keep the wheels in place as the result panel enters the layout.
   const pair = $("#bonus .pair");
   const before = pair.getBoundingClientRect().top;
   $("#bonus h2").textContent = "Твои бонусы";
   $("#bonus p").hidden = true;
   $("#results").hidden = false;
-  if (!reduced.matches) {
+  if (animate && !reduced.matches) {
     const shift = before - pair.getBoundingClientRect().top;
     pair.animate([{ transform: `translateY(${shift}px)` }, { transform: "none" }], {
       duration: 480,
       easing: "cubic-bezier(.22,1,.36,1)",
     });
   }
-  celebrate();
-  if (!dialog.open) $("#claim").focus({ preventScroll: true });
+}
+
+spin.onclick = () => play(Math.random() < 0.5 ? "APL" : "HIT");
+
+const confirmRetry = $("#confirm-retry");
+$("#retry").onclick = () => {
+  confirmRetry.returnValue = "";
+  confirmRetry.showModal();
 };
+confirmRetry.onclose = () => {
+  if (confirmRetry.returnValue === "spin") play("HIT");
+};
+
 // A reference for in-person fulfilment, not an activation credential.
-const codeKey = "beeline-gifts:coupon";
-function newCode() {
+function newCode(prefix) {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const bytes = crypto.getRandomValues(new Uint8Array(8));
   const id = Array.from(bytes, (n) => alphabet[n % alphabet.length]).join("");
-  return `HIT-${id.slice(0, 4)}-${id.slice(4)}`;
+  return `${prefix}-${id.slice(0, 4)}-${id.slice(4)}`;
 }
 
 function displayCode(code) {
+  const card = code.startsWith("APL-");
+  $("#card-terms").hidden = !card;
+  $("#terms").hidden = card;
+  $(".price").hidden = card;
+  $("#coupon > p").textContent = card
+    ? "Покажи промокод сотруднику билайна при оформлении карты"
+    : "Покажи промокод сотруднику билайна при подключении";
   $("#copy strong").textContent = code;
   show("#coupon");
 }
 
-$("#claim").onclick = () => {
-  const code = newCode();
-  try {
-    sessionStorage.setItem(codeKey, code);
-  } catch {
-    // The coupon still works on this page if browser storage is disabled.
-  }
+function claim(prefix) {
+  const code = newCode(prefix);
+  save(codeKey, code);
   displayCode(code);
-};
-
-try {
-  const saved = sessionStorage.getItem(codeKey);
-  if (/^HIT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(saved)) displayCode(saved);
-} catch {
-  // Start a new game when storage is disabled.
 }
+$("#claim").onclick = () => claim("HIT");
+$("#claim-card").onclick = () => claim("APL");
+
+function restore() {
+  let code, outcome;
+  try {
+    code = sessionStorage.getItem(codeKey);
+    outcome = sessionStorage.getItem(outcomeKey);
+  } catch {
+    return;
+  }
+  if (/^(HIT|APL)-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(code)) {
+    displayCode(code);
+  } else if (outcome === "APL") {
+    show("#orange");
+  } else if (outcome === "HIT") {
+    show("#bonus");
+    for (const wheel of [tariff, sim]) {
+      wheel.querySelector(".disc").style.transform = `rotate(${-45 * wheel.dataset.index}deg)`;
+    }
+    revealBonus(false);
+  }
+}
+restore();
 
 $("#copy").onclick = async () => {
   const code = $("#copy strong");
