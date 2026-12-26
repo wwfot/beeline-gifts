@@ -16,7 +16,7 @@
     Arial,
     sans-serif;
   color: #131210;
-  background: #ffcd00;
+  background: #03163e;
 }
 .page {
   margin: 0;
@@ -24,9 +24,10 @@
   display: flex;
   flex-direction: column;
   overflow: clip;
-  background:
-    radial-gradient(ellipse 52% 78% at 73% 45%, #fff5a0 0%, #ffe249 47%, transparent 100%),
-    linear-gradient(115deg, #ffd91b, #ffc400);
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: linear-gradient(transparent 78%, #001338ad), url(assets/forest.webp) center / 100% 100% no-repeat;
 }
 header,
 main,
@@ -50,7 +51,7 @@ header {
 }
 .brand {
   text-decoration: none;
-  color: black;
+  color: white;
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -1.6px;
@@ -99,11 +100,12 @@ header button,
   height: 48px;
   min-width: 48px;
   border-radius: 40px;
-  background: #ffffff54;
+  background: #061c4c99;
+  border: 1px solid #ffffff45;
 }
 header button:hover,
 #close:hover {
-  background: #fffc;
+  background: #315599;
 }
 #help {
   padding: 0 20px;
@@ -117,7 +119,8 @@ footer {
   font-size: 14px;
   padding: 25px 0 30px;
   margin-block: 0;
-  color: #433604;
+  color: white;
+  text-shadow: 0 1px 5px #001438;
 }
 footer button {
   font-weight: 500;
@@ -148,7 +151,8 @@ main {
   font-size: 16px;
   gap: 8px;
   letter-spacing: -0.3px;
-  background: #fff8;
+  background: #ffffff19;
+  border: 1px solid #ffffff40;
   border-radius: 36px;
 }
 .tag svg {
@@ -172,8 +176,8 @@ h1 {
   text-align: center;
 }
 .primary {
-  color: white;
-  background: #141414;
+  background: #ffce00;
+  color: #121212;
   font-size: clamp(20px, 1.6vw, 25px);
   letter-spacing: -0.025em;
   font-weight: 650;
@@ -183,7 +187,7 @@ h1 {
   box-shadow: 0 8px 14px #77400022;
 }
 .primary:hover:enabled {
-  background: #303030;
+  background: #ffe056;
 }
 .primary:disabled {
   cursor: wait;
@@ -228,54 +232,14 @@ s {
   pointer-events: none;
   z-index: -1;
 }
-.decor,
 .disc,
 .slice,
 .hub,
-.pin,
-.decor > * {
+.pin {
   position: absolute;
 }
-.decor {
-  inset: 0;
-  z-index: -1;
-}
-.decor i {
-  width: 1.55%;
-  height: 3.4%;
-  border-radius: 16% 0;
-  box-shadow: 1px 5px 5px #8b52002b;
-}
-.star,
-.curl {
-  filter: drop-shadow(3px 8px 4px #92420038);
-}
-.s1 {
-  width: 15%;
-  left: -3%;
-  top: 12%;
-  transform: rotate(-20deg);
-}
-.s2 {
-  width: 17%;
-  right: -7%;
-  bottom: 15%;
-  transform: rotate(16deg);
-}
-.c1 {
-  width: 17%;
-  right: -6%;
-  top: 8%;
-  transform: rotate(18deg);
-}
-.c2 {
-  width: 18%;
-  left: -6%;
-  bottom: 7%;
-  transform: rotate(-120deg);
-  filter: hue-rotate(256deg) drop-shadow(4px 6px 4px #92420044);
-}
 .wheel {
+  color: #141414;
   position: relative;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -285,7 +249,8 @@ s {
     inset 0 2px 3px #ffffff90,
     inset 0 -3px 3px #0009,
     0 0.6vw 0 #090808,
-    0 1.8vw 2.4vw #9a5d0066;
+    0 0 30px #4ba9ff85,
+    0 1.8vw 2.4vw #001539aa;
 }
 .wheel i {
   position: absolute;
@@ -435,6 +400,7 @@ article b {
 }
 .ticket,
 dialog {
+  color: #10172a;
   margin: 22px auto 0;
   width: min(100%, 470px);
   padding: 30px;
@@ -490,7 +456,6 @@ small {
 dialog {
   margin: auto;
   max-width: 92vw;
-  color: inherit;
   border: 0;
   line-height: 1.45;
 }
@@ -542,11 +507,6 @@ li::marker {
   }
 }
 @media (max-width: 760px) {
-  .page {
-    background:
-      radial-gradient(ellipse at 50% 56%, #fff19b, transparent 58%), linear-gradient(150deg, #ffdf2d, #ffc500);
-    overflow: clip;
-  }
   header {
     padding: 18px 0;
     gap: 8px;
@@ -691,4 +651,92 @@ body {
   font-size: 2.45cqw;
   font-weight: 650;
   letter-spacing: -0.035em;
+}
+
+h1 span, .tag svg, article b {
+  color: #ffda24;
+}
+.brand, #bonus, #coupon > h2, #coupon > p, #again, #rules {
+  text-shadow: 0 2px 6px #00133fbf;
+}
+.snow, .lights {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.snow {
+  inset: 0;
+  overflow: hidden;
+}
+.snow i {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #bdefff;
+  aspect-ratio: 1;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  to { transform: translate(50px, 110vh); }
+}
+.lights {
+  width: min(46vw, 780px);
+  height: min(8vw, 135px);
+  left: 49%;
+  top: -1.5vw;
+  transform: translateX(-50%);
+  background: url(assets/lights.svg) center top / contain no-repeat;
+}
+.mascot {
+  position: absolute;
+  aspect-ratio: 1;
+  width: 35%;
+  background: url(assets/winter-bees.webp) left center / 200% auto no-repeat;
+  filter: drop-shadow(0 10px 12px #00113b88);
+  pointer-events: none;
+  z-index: 1;
+  animation: hover-bee 4s ease-in-out infinite alternate;
+}
+.waving {
+  left: -13%;
+  top: -6%;
+}
+.present {
+  right: -10%;
+  bottom: -5%;
+  background-position: right center;
+  animation-delay: -3s;
+}
+@keyframes hover-bee {
+  from { transform: translateY(-2%) rotate(-3deg); }
+  to { transform: translateY(3%) rotate(2deg); }
+}
+@media (max-width: 1050px) {
+  .lights { width: 36vw; }
+  .mascot { width: 31%; }
+}
+@media (max-width: 760px) {
+  .lights { display: none; }
+  .page { background-size: 100% 100%, 150% 100%; }
+  .mascot { width: 35%; }
+  .waving { left: -14%; top: -7%; }
+  .present { right: -13%; bottom: -5%; }
+  .actions { margin-top: 40px; }
+}
+@media (max-width: 760px) and (min-height: 795px) {
+  .lights {
+    display: block;
+    position: static;
+    margin: -10px auto 0;
+    transform: none;
+    width: 84vw;
+    height: min(12vw, 48px);
+    mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
+  }
+}
+@media (max-width: 760px) {
+  .page:has(#home[hidden]) .lights {
+    display: none;
+  }
 }
