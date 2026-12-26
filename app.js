@@ -196,25 +196,14 @@ $("#copy").onclick = async () => {
   }
 };
 
-// Decorative paper pieces around the wheel
-const flakes = [
-  [7, 9, 38, 1],
-  [85, 3, 68, 0],
-  [103, 30, -32, 2],
-  [-5, 39, 23, 0],
-  [93, 84, 29, 1],
-  [12, 92, 55, 2],
-  [102, 74, -19, 0],
-  [27, 1, -29, 2],
-  [65, 101, 45, 1],
-  [-3, 76, -47, 1],
-  [16, 80, 40, 0],
-  [96, 20, 20, 3],
-  [39, 100, -18, 3],
-  [108, 49, 32, 1],
-];
-for (const [x, y, a, c] of flakes) {
-  const piece = document.createElement("i");
-  piece.style.cssText = `left:${x}%;top:${y}%;transform:rotate(${a}deg);background:${["#171619", "#fff", "#ff4146", "#9961ff"][c]}`;
-  $(".decor").append(piece);
+// Light snow behind the game. Negative delays distribute flakes on the first frame.
+const sky = $(".snow");
+for (let i = 0; i < 54; i++) {
+  const flake = document.createElement("i");
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.width = 2 + Math.random() * 4 + "px";
+  flake.style.opacity = 0.25 + Math.random() * 0.65;
+  flake.style.animationDuration = 10 + Math.random() * 12 + "s";
+  flake.style.animationDelay = -Math.random() * 22 + "s";
+  sky.append(flake);
 }

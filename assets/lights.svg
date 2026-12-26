@@ -1,0 +1,38 @@
+<svg viewBox="0 0 800 125" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="halo"><stop stop-color="#ffce53" stop-opacity=".85"/><stop offset="1" stop-color="#ffad38" stop-opacity="0"/></radialGradient>
+<g id="bulb"><path stroke="#26252d" stroke-width="4" d="M0 0v9"/><circle cy="15" r="28" fill="url(#halo)"/><ellipse cy="15" rx="4" ry="7" fill="#fffddd" stroke="#ffe46e"/></g>
+</defs>
+<path d="M0 0Q200 148 400 0Q600 148 800 0" fill="none" stroke="#0a1125" stroke-width="3"/>
+<use href="#bulb" transform="translate(25 17.3) rotate(-15.3)"/>
+<use href="#bulb" transform="translate(50 32.4) rotate(-13.1)"/>
+<use href="#bulb" transform="translate(75 45.1) rotate(-10.9)"/>
+<use href="#bulb" transform="translate(100 55.5) rotate(-8.8)"/>
+<use href="#bulb" transform="translate(125 63.6) rotate(-6.6)"/>
+<use href="#bulb" transform="translate(150 69.4) rotate(-4.4)"/>
+<use href="#bulb" transform="translate(175 72.8) rotate(-2.2)"/>
+<use href="#bulb" transform="translate(200 74.0) rotate(0.0)"/>
+<use href="#bulb" transform="translate(225 72.8) rotate(2.2)"/>
+<use href="#bulb" transform="translate(250 69.4) rotate(4.4)"/>
+<use href="#bulb" transform="translate(275 63.6) rotate(6.6)"/>
+<use href="#bulb" transform="translate(300 55.5) rotate(8.8)"/>
+<use href="#bulb" transform="translate(325 45.1) rotate(10.9)"/>
+<use href="#bulb" transform="translate(350 32.4) rotate(13.1)"/>
+<use href="#bulb" transform="translate(375 17.3) rotate(15.3)"/>
+<use href="#bulb" transform="translate(400 0.0) rotate(-17.5)"/>
+<use href="#bulb" transform="translate(425 17.3) rotate(-15.3)"/>
+<use href="#bulb" transform="translate(450 32.4) rotate(-13.1)"/>
+<use href="#bulb" transform="translate(475 45.1) rotate(-10.9)"/>
+<use href="#bulb" transform="translate(500 55.5) rotate(-8.8)"/>
+<use href="#bulb" transform="translate(525 63.6) rotate(-6.6)"/>
+<use href="#bulb" transform="translate(550 69.4) rotate(-4.4)"/>
+<use href="#bulb" transform="translate(575 72.8) rotate(-2.2)"/>
+<use href="#bulb" transform="translate(600 74.0) rotate(0.0)"/>
+<use href="#bulb" transform="translate(625 72.8) rotate(2.2)"/>
+<use href="#bulb" transform="translate(650 69.4) rotate(4.4)"/>
+<use href="#bulb" transform="translate(675 63.6) rotate(6.6)"/>
+<use href="#bulb" transform="translate(700 55.5) rotate(8.8)"/>
+<use href="#bulb" transform="translate(725 45.1) rotate(10.9)"/>
+<use href="#bulb" transform="translate(750 32.4) rotate(13.1)"/>
+<use href="#bulb" transform="translate(775 17.3) rotate(15.3)"/>
+</svg>
