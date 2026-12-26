@@ -164,14 +164,7 @@ h1 {
   line-height: 0.95;
   letter-spacing: -0.04em;
   font-weight: 850;
-  margin: 26px 0 23px -0.045em;
-}
-.intro p {
-  font-size: clamp(18px, 1.67vw, 26px);
-  max-width: 19.5em;
-  line-height: 1.32;
-  letter-spacing: -0.035em;
-  font-weight: 490;
+  margin: 26px 0 0 -0.045em;
 }
 .actions {
   width: fit-content;
@@ -209,7 +202,8 @@ h1 {
   }
 }
 .cost {
-  margin-top: 15px;
+  margin-bottom: 16px;
+  font-size: 19px;
   letter-spacing: -0.02em;
   font-weight: 500;
 }
@@ -448,20 +442,6 @@ dialog {
   border-radius: 28px;
   box-shadow: 0 12px 38px #91530022;
 }
-#copy {
-  font-size: 34px;
-  gap: 12px;
-  margin: auto;
-}
-#copy strong {
-  font-weight: 850;
-  letter-spacing: 0.015em;
-}
-small {
-  display: block;
-  color: #656565;
-  font-size: 14px;
-}
 .price {
   margin: 22px 0 16px;
   border-top: 2px dashed #ddd;
@@ -532,9 +512,6 @@ li::marker {
   h1 {
     font-size: 7.9vw;
   }
-  .intro p {
-    max-width: 17em;
-  }
   .actions {
     margin-top: 24px;
   }
@@ -591,11 +568,6 @@ li::marker {
   h1 {
     font-size: min(12.6vw, 65px);
     margin: 12px 0;
-  }
-  .intro p {
-    margin: auto;
-    font-size: 16px;
-    max-width: 22em;
   }
   .arena {
     width: min(85%, 43svh, 410px);

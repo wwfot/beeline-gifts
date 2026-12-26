@@ -141,7 +141,7 @@ spin.onclick = async () => {
   show("#bonus");
   await pause(450);
   await Promise.all([rotate(tariff, 3100, false), rotate(sim, 3650)]);
-  $("#bonus h2").textContent = "Оба приза твои!";
+  $("#bonus h2").textContent = "Твои бонусы";
   $("#bonus p").hidden = true;
   $("#results").hidden = false;
   celebrate();
@@ -149,17 +149,6 @@ spin.onclick = async () => {
 };
 $("#claim").onclick = () => show("#coupon");
 $("#again").onclick = () => location.reload();
-$("#copy").onclick = async () => {
-  const code = $("#copy strong");
-  try {
-    await navigator.clipboard.writeText(code.textContent);
-    $("#status").textContent = "Промокод скопирован";
-  } catch {
-    window.getSelection().selectAllChildren(code);
-    $("#status").textContent = "Скопируй выделенный код";
-  }
-};
-
 // Decorative paper pieces around the wheel
 const flakes = [
   [7, 9, 38, 1],
