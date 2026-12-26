@@ -1,3 +1,15 @@
+// Only event names leave the game. A blocked request must never interrupt a spin.
+function track(event) {
+  if (location.origin !== "https://wwfot.github.io") return;
+  fetch("https://beeline-gifts-metrics.lily-bennett-9593.chatgpt.site/event", {
+    method: "POST",
+    body: event,
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    keepalive: true,
+  }).catch(() => {});
+}
+
 const $ = (selector) => document.querySelector(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, reduced.matches ? 50 : ms));
@@ -61,6 +73,7 @@ function explain(rules) {
   $("#how").hidden = rules;
   $("#details").hidden = !rules;
   dialog.showModal();
+  if (rules) track("rules");
 }
 $("#help").onclick = () => explain(false);
 $("#rules").onclick = () => explain(true);
@@ -174,11 +187,13 @@ function offerRetry() {
   $("#home h1").innerHTML = "Ещё один<br><span>шанс!</span>";
   $("#spin span").textContent = "Крутить ещё раз";
   spin.disabled = false;
-  spin.onclick = () => play(Math.random() < 0.5 ? "APL" : "HIT", -45 * emptyIndex);
+  spin.onclick = () => play(Math.random() < 0.5 ? "APL" : "HIT", "retry");
   if (!dialog.open) spin.focus({ preventScroll: true });
 }
 
-async function play(outcome, start = 0) {
+async function play(outcome, source = "first") {
+  const start = source === "retry" ? -45 * emptyIndex : 0;
+  track(source === "decline" ? "decline" : `${source}_${outcome}`);
   save(outcomeKey, outcome);
   const card = outcome === "APL";
   spin.disabled = true;
@@ -237,7 +252,8 @@ $("#retry").onclick = () => {
   confirmRetry.showModal();
 };
 confirmRetry.onclose = () => {
-  if (confirmRetry.returnValue === "spin") play("HIT");
+  if (confirmRetry.returnValue === "spin") play("HIT", "decline");
+  else track("keep");
 };
 
 // A reference for in-person fulfilment, not an activation credential.
@@ -264,6 +280,7 @@ function claim(prefix) {
   const code = newCode(prefix);
   save(codeKey, code);
   displayCode(code);
+  track(`claim_${prefix}`);
 }
 $("#claim").onclick = () => claim("HIT");
 $("#claim-card").onclick = () => claim("APL");
@@ -296,6 +313,7 @@ $("#copy").onclick = async () => {
   const code = $("#copy strong");
   try {
     await navigator.clipboard.writeText(code.textContent);
+    track("copied");
     $("#status").textContent = "Промокод скопирован";
   } catch {
     window.getSelection().selectAllChildren(code);
