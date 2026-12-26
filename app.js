@@ -147,8 +147,56 @@ spin.onclick = async () => {
   celebrate();
   if (!dialog.open) $("#claim").focus({ preventScroll: true });
 };
-$("#claim").onclick = () => show("#coupon");
-$("#again").onclick = () => location.reload();
+// A reference for in-person fulfilment, not an activation credential.
+const codeKey = "beeline-gifts:coupon";
+function newCode() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = Array.from(bytes, (n) => alphabet[n % alphabet.length]).join("");
+  return `HIT-${id.slice(0, 4)}-${id.slice(4)}`;
+}
+
+function displayCode(code) {
+  $("#copy strong").textContent = code;
+  show("#coupon");
+}
+
+$("#claim").onclick = () => {
+  const code = newCode();
+  try {
+    sessionStorage.setItem(codeKey, code);
+  } catch {
+    // The coupon still works on this page if browser storage is disabled.
+  }
+  displayCode(code);
+};
+
+$("#again").onclick = () => {
+  try {
+    sessionStorage.removeItem(codeKey);
+  } finally {
+    location.reload();
+  }
+};
+
+try {
+  const saved = sessionStorage.getItem(codeKey);
+  if (/^HIT-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(saved)) displayCode(saved);
+} catch {
+  // Start a new game when storage is disabled.
+}
+
+$("#copy").onclick = async () => {
+  const code = $("#copy strong");
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    $("#status").textContent = "Промокод скопирован";
+  } catch {
+    window.getSelection().selectAllChildren(code);
+    $("#status").textContent = "Скопируй выделенный код";
+  }
+};
+
 // Decorative paper pieces around the wheel
 const flakes = [
   [7, 9, 38, 1],
