@@ -1,27 +1,29 @@
 const $ = (selector) => document.querySelector(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, reduced.matches ? 50 : ms));
+const empty = ["cross", "Ничего"];
 const offers = [
-  ["globe_with_meridians", "1 ГБ"],
-  ["gift", "БОНУС"],
-  ["telephone_receiver", "50 мин"],
-  ["coin", "100 ₽"],
-  ["speech_balloon", "50 SMS"],
-  ["red_heart", "5%"],
-  ["globe_with_meridians", "5 ГБ"],
-  ["telephone_receiver", "30 мин"],
+  ["globe_with_meridians", "100 ГБ", "интернета"],
+  empty,
+  ["discount", "100 ₽", "скидка"],
+  empty,
+  ["coin", "200 ₽", "на баланс"],
+  empty,
+  ["discount", "300 ₽", "скидка"],
+  empty,
 ];
 
 function makeWheel(winner, index) {
   const wheel = document.createElement("div");
   wheel.className = "wheel";
   wheel.setAttribute("aria-hidden", "true");
-  const prizes = offers.map((item, i) => (i === index ? winner : i === 1 ? ["coin", "50 ₽"] : item));
+  const prizes = offers.map((item, i) => (i === index ? winner : item));
   const slices = prizes
     .map(
-      ([image, label], i) => `
+      ([image, label, caption], i) => `
     <div class="slice ${i === index ? "win" : ""}" style="transform:rotate(${i * 45}deg)">
-      <img src="assets/${image}.png" alt=""><b>${label}</b>
+      <img src="assets/${image}.${image === "cross" || image === "discount" ? "svg" : "png"}" alt="">
+      <b>${label}</b>${caption ? `<span>${caption}</span>` : ""}
     </div>`,
     )
     .join("");
@@ -38,7 +40,7 @@ function makeWheel(winner, index) {
   return wheel;
 }
 
-const first = makeWheel(offers[1], 1);
+const first = makeWheel(["gift", "БОНУС"], 1);
 const tariff = makeWheel(["gift", "ХИТ"], 5);
 const sim = makeWheel(["mobile_phone", "0 ₽"], 3);
 $("#first").append(first);
