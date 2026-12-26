@@ -769,3 +769,64 @@ h1 span, .tag svg, article b {
     display: none;
   }
 }
+
+#first .disc {
+  background:
+    repeating-conic-gradient(from 22.5deg, #1a1918 0 45deg, transparent 45deg 180deg),
+    repeating-conic-gradient(from -22.5deg, #fffdf5 0 45deg, #ffcf04 45deg 90deg);
+}
+.slice.orange-prize b { font-size: 3.2cqw; color: white; }
+.orange-prize img { transform: rotate(12deg); }
+#orange { text-align: center; }
+#orange .ticket { margin-top: 20px; }
+.card-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  gap: 20px;
+}
+.card-summary img {
+  width: 23%;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 6px 5px #ad4b002b);
+}
+.card-summary b { font-size: clamp(19px, 2.2vw, 26px); letter-spacing: -.04em; }
+.card-summary p { margin-top: 5px; }
+#card-terms { margin-top: 20px; }
+#cashback dl, #card-terms dl { margin: 16px 0; }
+#cashback dl div, #card-terms dl div {
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border-top: 1px solid #eee;
+  gap: 10px;
+}
+#orange dd, #card-terms dd {
+  margin-left: auto;
+  font-weight: 850;
+  color: #b53c03;
+  font-size: 24px;
+}
+#cashback p, #card-terms p {
+  background: #fff1e0;
+  border-radius: 14px;
+  padding: 12px;
+  text-wrap: balance;
+  font-size: 15px;
+}
+#claim-card, #confirm-retry .primary { margin: 20px auto 0; padding: .8em 2em; }
+#retry, #confirm-retry button[value="spin"] {
+  margin: 4px auto;
+  padding: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#retry + p { font-size: 15px; text-wrap: balance; text-shadow: 0 1px 5px #00124a; }
+#confirm-retry h2 { margin-right: 0; }
+@media (max-width: 480px) {
+  #orange .ticket { padding: 18px; font-size: 15px; }
+  #orange dd, #card-terms dd { font-size: 21px; }
+  #confirm-retry .primary { font-size: 17px; padding: 14px 20px; }
+}
