@@ -18,6 +18,8 @@ function makeWheel(winner, index) {
   wheel.className = "wheel";
   wheel.setAttribute("aria-hidden", "true");
   const prizes = offers.map((item, i) => (i === index ? winner : item));
+  // Place an empty sector immediately before the bonus on the opening wheel.
+  if (index === 1) [prizes[2], prizes[3]] = [prizes[3], prizes[2]];
   const slices = prizes
     .map(
       ([image, label, caption], i) => `
@@ -108,7 +110,9 @@ async function rotate(wheel, duration, audible = true) {
     return;
   }
   wheel.classList.add("spinning");
-  const animation = disc.animate([{ transform: "rotate(0)" }, { transform: end }], {
+  const stop = wheel === first ? angle - 45 : angle;
+  const initialEnd = `rotate(${stop}deg)`;
+  const animation = disc.animate([{ transform: "rotate(0)" }, { transform: initialEnd }], {
     duration,
     easing: "cubic-bezier(.23,0,.13,1)",
   });
@@ -116,13 +120,28 @@ async function rotate(wheel, duration, audible = true) {
   function clicks() {
     const progress = animation.effect.getComputedTiming().progress;
     if (progress === null) return;
-    const sector = Math.round((progress * angle) / 45);
+    const sector = Math.round((progress * stop) / 45);
     if (sector !== previous) tick();
     previous = sector;
     requestAnimationFrame(clicks);
   }
   if (audible) clicks();
   await animation.finished;
+  if (wheel === first) {
+    disc.style.transform = initialEnd;
+    await pause(460);
+    const nudge = disc.animate(
+      [
+        { transform: initialEnd, easing: "cubic-bezier(.42,0,.2,1)" },
+        { transform: `rotate(${angle + 1.5}deg)`, offset: 0.82, easing: "ease-in-out" },
+        { transform: end },
+      ],
+      { duration: 1050 },
+    );
+    await pause(375);
+    tick();
+    await nudge.finished;
+  }
   disc.style.transform = end;
   wheel.classList.remove("spinning");
   wheel.classList.add("landed");
