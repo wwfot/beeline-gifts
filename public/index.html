@@ -7,8 +7,8 @@
     <title>Рулетка подарков — билайн</title>
     <link rel="icon" href="bee.svg" />
     <link rel="preload" href="assets/onest.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script defer src="app.js?v=2"></script>
   </head>
   <body>
     <div class="page">
@@ -37,7 +37,6 @@
               >Бонусы каждому
             </div>
             <h1>Рулетка<br />подарков</h1>
-            <p>Крути колесо и&nbsp;открывай бонусы для двух SIM-карт билайна за&nbsp;850&nbsp;₽</p>
           </div>
           <div class="arena">
             <div class="decor" aria-hidden="true">
@@ -53,12 +52,11 @@
               <svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7" /></svg>
               <span>Крутить рулетку</span>
             </button>
-            <div class="cost">Вторая SIM-карта — <b>0 ₽</b></div>
           </div>
         </section>
         <section id="bonus" hidden>
           <h2 tabindex="-1">БОНУС!</h2>
-          <p>Двойное вращение — по подарку для каждой SIM-карты</p>
+          <p>Два колеса — два подарка</p>
           <div class="pair"></div>
           <div id="results" hidden>
             <div class="pair">
@@ -67,21 +65,14 @@
               </article>
               <article><b>Вторая SIM-карта</b>0 ₽ при подключении<br />+ 300 бонусных рублей</article>
             </div>
-            <button class="primary" id="claim">Забрать приз</button>
+            <div class="cost">Комплект из двух SIM-карт — <b>850&nbsp;₽</b> <s>2&nbsp;000&nbsp;₽</s></div>
+            <button class="primary" id="claim">Узнать условия</button>
           </div>
         </section>
         <section id="coupon" hidden>
-          <h2 tabindex="-1">Твой промокод</h2>
-          <p>Покажи этот код сотруднику билайна</p>
+          <h2 tabindex="-1">Условия подключения</h2>
           <div class="ticket">
-            <button id="copy">
-              <strong>DEMO-850</strong
-              ><svg viewBox="0 0 24 24">
-                <rect x="8" y="8" width="13" height="13" rx="3" />
-                <path d="M5 16q-2 0-2-2V6q0-3 3-3h8q2 0 2 2" />
-              </svg>
-            </button>
-            <small id="status" role="status">Нажми, чтобы скопировать</small>
+            <b role="status">Выдача промокодов пока недоступна</b>
             <div class="price">Цена комплекта со скидкой<br /><strong>850 ₽</strong> <s>2 000 ₽</s></div>
             <div id="terms">
               <b>«Эксклюзивный хит» · 500 ₽ в месяц</b>
@@ -92,13 +83,12 @@
               <b>Вторая SIM-карта · 0 ₽</b>
               <p>Подключение бесплатно. На баланс второй SIM-карты начислят 300 бонусных рублей.</p>
             </div>
-            <small>Демо-код. В салоне не действует.</small>
           </div>
           <button id="again">Сыграть ещё раз</button>
         </section>
       </main>
       <footer>
-        <span>билайн · Демо-версия</span
+        <span>билайн</span
         ><button id="rules">
           Условия акции <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
         </button>
@@ -111,8 +101,8 @@
         <div id="how">
           <ol>
             <li>Нажми «Крутить рулетку».</li>
-            <li>Дождись остановки двух бонусных колёс. Каждое покажет предложение для одной SIM-карты.</li>
-            <li>Нажми «Забрать приз», чтобы увидеть промокод и условия подключения.</li>
+            <li>Дождись остановки колёс, чтобы увидеть свои бонусы.</li>
+            <li>Нажми «Узнать условия», чтобы посмотреть стоимость и начисления.</li>
           </ol>
         </div>
         <div id="details">
@@ -122,7 +112,6 @@
             Экономия — 1 150 ₽.
           </p>
         </div>
-        <small>Демо-версия. Промокод в салоне не действует.</small>
       </dialog>
     </div>
   </body>
