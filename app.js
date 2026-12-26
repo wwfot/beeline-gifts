@@ -1,0 +1,182 @@
+const $ = (selector) => document.querySelector(selector);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, reduced.matches ? 50 : ms));
+const offers = [
+  ["globe_with_meridians", "1 ГБ"],
+  ["gift", "БОНУС"],
+  ["telephone_receiver", "50 мин"],
+  ["coin", "100 ₽"],
+  ["speech_balloon", "50 SMS"],
+  ["red_heart", "5%"],
+  ["globe_with_meridians", "5 ГБ"],
+  ["telephone_receiver", "30 мин"],
+];
+
+function makeWheel(winner, index) {
+  const wheel = document.createElement("div");
+  wheel.className = "wheel";
+  wheel.setAttribute("aria-hidden", "true");
+  const prizes = offers.map((item, i) => (i === index ? winner : i === 1 ? ["coin", "50 ₽"] : item));
+  const slices = prizes
+    .map(
+      ([image, label], i) => `
+    <div class="slice ${i === index ? "win" : ""}" style="transform:rotate(${i * 45}deg)">
+      <img src="assets/${image}.png" alt=""><b>${label}</b>
+    </div>`,
+    )
+    .join("");
+  const lights = Array.from(
+    { length: 32 },
+    (_, i) => `<i style="transform:rotate(${i * 11.25}deg) translateY(-2355%)"></i>`,
+  ).join("");
+  wheel.innerHTML = `
+    ${lights}
+    <div class="disc" style="--angle:${index * 45 - 22.5}deg">${slices}</div>
+    <div class="hub"><img src="bee.svg" alt=""></div>
+    <div class="pin"></div>`;
+  wheel.dataset.index = index;
+  return wheel;
+}
+
+const first = makeWheel(offers[1], 1);
+const tariff = makeWheel(["gift", "ХИТ"], 5);
+const sim = makeWheel(["mobile_phone", "0 ₽"], 3);
+$("#first").append(first);
+$("#bonus .pair").append(tariff, sim);
+$("#details").insertAdjacentHTML("beforeend", $("#terms").innerHTML);
+
+const dialog = $("dialog");
+function explain(rules) {
+  $("#modal-title").textContent = rules ? "Условия акции" : "Как играть?";
+  $("#how").hidden = rules;
+  $("#details").hidden = !rules;
+  dialog.showModal();
+}
+$("#help").onclick = () => explain(false);
+$("#rules").onclick = () => explain(true);
+$("#close").onclick = () => dialog.close();
+dialog.onclick = (e) => {
+  if (e.target === dialog) dialog.close();
+};
+
+let audio;
+const sound = $("#sound");
+sound.onclick = () => {
+  audio ??= new AudioContext();
+  audio.resume();
+  sound.ariaPressed = String(sound.ariaPressed !== "true");
+  tick();
+};
+function tick(freq = 650, duration = 0.045) {
+  if (!audio || sound.ariaPressed !== "true") return;
+  const tone = audio.createOscillator();
+  const gain = audio.createGain();
+  tone.frequency.value = freq;
+  gain.gain.setValueAtTime(0.09, audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+  tone.connect(gain).connect(audio.destination);
+  tone.start();
+  tone.stop(audio.currentTime + duration);
+}
+
+function celebrate() {
+  tick(1150, 0.45);
+  if (reduced.matches) return;
+  for (let i = 0; i < 80; i++) {
+    const bit = document.createElement("i");
+    bit.className = "bit";
+    bit.style.left = Math.random() * 100 + "%";
+    bit.style.background = ["#fa3559", "#9650fb", "#fff", "#191818", "#26bbff"][i % 5];
+    document.body.append(bit);
+    bit.animate(
+      [
+        { transform: "none" },
+        { transform: `translate(${Math.random() * 240 - 120}px,110vh) rotate(${i * 35}deg) rotateY(540deg)` },
+      ],
+      { duration: 1000 + Math.random() * 1200, delay: Math.random() * 450 },
+    ).onfinish = () => bit.remove();
+  }
+}
+
+async function rotate(wheel, duration, audible = true) {
+  const disc = wheel.querySelector(".disc");
+  const angle = 1800 - 45 * Number(wheel.dataset.index);
+  const end = `rotate(${angle}deg)`;
+  const animation = disc.animate([{ transform: "rotate(0)" }, { transform: end }], {
+    duration: reduced.matches ? 0 : duration,
+    easing: "cubic-bezier(.15,.55,.13,1)",
+  });
+  let previous = 0;
+  function clicks() {
+    const progress = animation.effect.getComputedTiming().progress;
+    if (progress === null) return;
+    const sector = Math.round((progress * angle) / 45);
+    if (sector !== previous) tick();
+    previous = sector;
+    requestAnimationFrame(clicks);
+  }
+  if (audible && !reduced.matches) clicks();
+  await animation.finished;
+  disc.style.transform = end;
+}
+
+function show(selector) {
+  document
+    .querySelectorAll("main section")
+    .forEach((section) => (section.hidden = !section.matches(selector)));
+  window.scrollTo(0, 0);
+  if (!dialog.open) $(selector + " h2")?.focus({ preventScroll: true });
+}
+
+const spin = $("#spin");
+spin.onclick = async () => {
+  spin.disabled = true;
+  $("#spin span").textContent = "Крутим…";
+  await rotate(first, 3400);
+  $("#spin span").textContent = "БОНУС!";
+  celebrate();
+  await pause(950);
+  show("#bonus");
+  await pause(450);
+  await Promise.all([rotate(tariff, 3100, false), rotate(sim, 3650)]);
+  $("#bonus h2").textContent = "Оба приза твои!";
+  $("#bonus p").hidden = true;
+  $("#results").hidden = false;
+  celebrate();
+  if (!dialog.open) $("#claim").focus({ preventScroll: true });
+};
+$("#claim").onclick = () => show("#coupon");
+$("#again").onclick = () => location.reload();
+$("#copy").onclick = async () => {
+  const code = $("#copy strong");
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    $("#status").textContent = "Промокод скопирован";
+  } catch {
+    window.getSelection().selectAllChildren(code);
+    $("#status").textContent = "Скопируй выделенный код";
+  }
+};
+
+// Decorative paper pieces around the wheel
+const flakes = [
+  [7, 9, 38, 1],
+  [85, 3, 68, 0],
+  [103, 30, -32, 2],
+  [-5, 39, 23, 0],
+  [93, 84, 29, 1],
+  [12, 92, 55, 2],
+  [102, 74, -19, 0],
+  [27, 1, -29, 2],
+  [65, 101, 45, 1],
+  [-3, 76, -47, 1],
+  [16, 80, 40, 0],
+  [96, 20, 20, 3],
+  [39, 100, -18, 3],
+  [108, 49, 32, 1],
+];
+for (const [x, y, a, c] of flakes) {
+  const piece = document.createElement("i");
+  piece.style.cssText = `left:${x}%;top:${y}%;transform:rotate(${a}deg);background:${["#171619", "#fff", "#ff4146", "#9961ff"][c]}`;
+  $(".decor").append(piece);
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffce00" />
+    <title>Рулетка подарков — билайн</title>
+    <link rel="icon" href="bee.svg" />
+    <link rel="preload" href="assets/onest.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="brand" href="./"><img src="bee.svg" alt="" />билайн</a>
+        <button id="sound" aria-label="Звук" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path id="mute" d="m16 10 5 5m0-5-5 5" />
+            <path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+          </svg>
+        </button>
+        <button id="help">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2.4m0 3v.1" /></svg
+          >Как играть?
+        </button>
+      </header>
+      <main>
+        <section id="home">
+          <div class="intro">
+            <div class="tag">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 9h18v4H3zm2 4v8h14v-8m-7 8V9C12 0 1 3 7 8q1 1 5 1c0-9 11-6 5-1q-1 1-5 1" /></svg
+              >Приз гарантирован
+            </div>
+            <h1>Рулетка<br />подарков</h1>
+            <p>Крути колесо и&nbsp;открывай бонусы для двух SIM-карт билайна за&nbsp;850&nbsp;₽</p>
+          </div>
+          <div class="arena">
+            <div class="decor" aria-hidden="true">
+              <img class="star s1" src="assets/star.png" alt="" />
+              <img class="star s2" src="assets/star.png" alt="" />
+              <img class="curl c1" src="curl.svg" alt="" />
+              <img class="curl c2" src="curl.svg" alt="" />
+            </div>
+            <div id="first"></div>
+          </div>
+          <div class="actions">
+            <button id="spin" class="primary">
+              <svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7" /></svg>
+              <span>Крутить рулетку</span>
+            </button>
+            <div class="cost">Вторая SIM-карта — <b>0 ₽</b></div>
+          </div>
+        </section>
+        <section id="bonus" hidden>
+          <h2 tabindex="-1">БОНУС!</h2>
+          <p>Двойное вращение — по подарку для каждой SIM-карты</p>
+          <div class="pair"></div>
+          <div id="results" hidden>
+            <div class="pair">
+              <article>
+                <b>«Эксклюзивный хит»</b>500 ₽ в месяц<br />1 000 минут, 1 000 SMS и безлимитный интернет
+              </article>
+              <article><b>Вторая SIM-карта</b>0 ₽ при подключении<br />+ 300 бонусных рублей</article>
+            </div>
+            <button class="primary" id="claim">Забрать приз</button>
+          </div>
+        </section>
+        <section id="coupon" hidden>
+          <h2 tabindex="-1">Твой промокод</h2>
+          <p>Покажи этот код сотруднику билайна</p>
+          <div class="ticket">
+            <button id="copy">
+              <strong>DEMO-850</strong
+              ><svg viewBox="0 0 24 24">
+                <rect x="8" y="8" width="13" height="13" rx="3" />
+                <path d="M5 16q-2 0-2-2V6q0-3 3-3h8q2 0 2 2" />
+              </svg>
+            </button>
+            <small id="status" role="status">Нажми, чтобы скопировать</small>
+            <div class="price">Цена комплекта со скидкой<br /><strong>850 ₽</strong> <s>2 000 ₽</s></div>
+            <div id="terms">
+              <b>«Эксклюзивный хит» · 500 ₽ в месяц</b>
+              <p>
+                На первую SIM-карту начислят 700 ₽. В тариф входят 1 000 минут, 1 000 SMS и безлимитный
+                интернет.
+              </p>
+              <b>Вторая SIM-карта · 0 ₽</b>
+              <p>За подключение второй SIM-карты платить не нужно. На неё начислят 300 бонусных рублей.</p>
+            </div>
+            <small>Демо-код. В салоне не действует.</small>
+          </div>
+          <button id="again">Сыграть ещё раз</button>
+        </section>
+      </main>
+      <footer>
+        <span>билайн · Демо-версия</span
+        ><button id="rules">
+          Условия акции <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+        </button>
+      </footer>
+      <dialog aria-labelledby="modal-title">
+        <button aria-label="Закрыть" id="close">
+          <svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></svg>
+        </button>
+        <h2 id="modal-title"></h2>
+        <div id="how">
+          <ol>
+            <li>Нажми «Крутить рулетку».</li>
+            <li>Сектор «Бонус» запустит ещё два колеса. Каждое откроет часть комплекта.</li>
+            <li>Нажми «Забрать приз», чтобы увидеть промокод и условия подключения.</li>
+          </ol>
+        </div>
+        <div id="details">
+          <p>
+            Комплект из двух SIM-карт стоит <b>850 ₽</b> вместо 2 000 ₽. Абонентская плата указана отдельно.
+          </p>
+        </div>
+        <p>
+          Всем участникам доступен один и тот же комплект. Вращение — игровая анимация без случайного
+          розыгрыша.
+        </p>
+        <small>Демо-версия. Промокод в салоне не действует.</small>
+      </dialog>
+    </div>
+  </body>
+</html>
