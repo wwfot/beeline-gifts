@@ -45,7 +45,6 @@ const tariff = makeWheel(["gift", "ХИТ"], 5);
 const sim = makeWheel(["mobile_phone", "0 ₽"], 3);
 $("#first").append(first);
 $("#bonus .pair").append(tariff, sim);
-$("#details").insertAdjacentHTML("beforeend", $("#terms").innerHTML);
 
 const dialog = $("dialog");
 function explain(rules) {
