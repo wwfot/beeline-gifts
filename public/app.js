@@ -3,6 +3,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, reduced.matches ? 50 : ms));
 const cardIndex = 5;
 const bonusIndex = 1;
+const emptyIndex = 2;
 const empty = ["cross", "Ничего"];
 const offers = [
   ["globe_with_meridians", "100 ГБ", "интернета"],
@@ -22,7 +23,7 @@ function makeWheel(winner, index) {
   const prizes = offers.map((item, i) => (i === index ? winner : item));
   // Place an empty sector immediately before the bonus on the opening wheel.
   if (index === bonusIndex) {
-    [prizes[2], prizes[3]] = [prizes[3], prizes[2]];
+    [prizes[emptyIndex], prizes[3]] = [prizes[3], prizes[emptyIndex]];
     prizes[cardIndex] = ["orange", "Апельсин"];
   }
   const slices = prizes
@@ -107,7 +108,7 @@ function celebrate() {
   }
 }
 
-async function rotate(wheel, duration, audible = true) {
+async function rotate(wheel, duration, audible = true, start = 0) {
   const disc = wheel.querySelector(".disc");
   const angle = 1800 - 45 * Number(wheel.dataset.index);
   const end = `rotate(${angle}deg)`;
@@ -117,24 +118,25 @@ async function rotate(wheel, duration, audible = true) {
   }
   wheel.classList.add("spinning");
   // The opening wheel coasts to the boundary, then snaps half a sector to the centre.
-  const approach = wheel === first ? angle - 22.5 : angle;
+  const snap = wheel === first && Number(wheel.dataset.index) !== emptyIndex;
+  const approach = snap ? angle - 22.5 : angle;
   const edge = `rotate(${approach}deg)`;
-  const animation = disc.animate([{ transform: "rotate(0deg)" }, { transform: edge }], {
+  const animation = disc.animate([{ transform: `rotate(${start}deg)` }, { transform: edge }], {
     duration,
     easing: "cubic-bezier(.23,0,.13,1)",
   });
-  let previous = 0;
+  let previous = start / 45;
   function clicks() {
     const progress = animation.effect.getComputedTiming().progress;
     if (progress === null) return;
-    const sector = Math.round((progress * approach) / 45);
+    const sector = Math.round((start + progress * (approach - start)) / 45);
     if (sector !== previous) tick();
     previous = sector;
     requestAnimationFrame(clicks);
   }
   if (audible) clicks();
   await animation.finished;
-  if (wheel === first) {
+  if (snap) {
     if (audible && previous !== angle / 45) tick();
     await disc.animate([{ transform: edge }, { transform: end }], {
       duration: 230,
@@ -165,18 +167,34 @@ function save(key, value) {
   }
 }
 
-async function play(outcome) {
+function offerRetry() {
+  first.dataset.index = emptyIndex;
+  first.querySelector(".disc").style.transform = `rotate(${-45 * emptyIndex}deg)`;
+  $("#home .tag").textContent = "Выпало «Ничего»";
+  $("#home h1").innerHTML = "Ещё один<br><span>шанс!</span>";
+  $("#spin span").textContent = "Крутить ещё раз";
+  spin.disabled = false;
+  spin.onclick = () => play(Math.random() < 0.5 ? "APL" : "HIT", -45 * emptyIndex);
+  if (!dialog.open) spin.focus({ preventScroll: true });
+}
+
+async function play(outcome, start = 0) {
   save(outcomeKey, outcome);
   const card = outcome === "APL";
   spin.disabled = true;
+  if (start) $("#home .tag").textContent = "Приз гарантирован";
   $("#spin span").textContent = "Крутим…";
   first.classList.remove("landed");
-  first.dataset.index = card ? cardIndex : bonusIndex;
+  first.dataset.index = { EMPTY: emptyIndex, APL: cardIndex, HIT: bonusIndex }[outcome];
   const disc = first.querySelector(".disc");
-  disc.style.transform = "";
+  disc.style.transform = `rotate(${start}deg)`;
   disc.style.setProperty("--angle", (first.dataset.index * 45 - 22.5) + "deg");
   show("#home");
-  await rotate(first, 5050);
+  await rotate(first, 5050, true, start);
+  if (outcome === "EMPTY") {
+    offerRetry();
+    return;
+  }
   $("#spin span").textContent = card ? "Апельсин!" : "БОНУС!";
   celebrate();
   await pause(950);
@@ -208,7 +226,10 @@ function revealBonus(animate) {
   }
 }
 
-spin.onclick = () => play(Math.random() < 0.5 ? "APL" : "HIT");
+spin.onclick = () => {
+  const draw = Math.random();
+  return play(draw < 0.10 ? "EMPTY" : draw < 0.55 ? "APL" : "HIT");
+};
 
 const confirmRetry = $("#confirm-retry");
 $("#retry").onclick = () => {
@@ -257,6 +278,8 @@ function restore() {
   }
   if (/^(HIT|APL)-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(code)) {
     displayCode(code);
+  } else if (outcome === "EMPTY") {
+    offerRetry();
   } else if (outcome === "APL") {
     show("#orange");
   } else if (outcome === "HIT") {
