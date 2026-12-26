@@ -442,6 +442,31 @@ dialog {
   border-radius: 28px;
   box-shadow: 0 12px 38px #91530022;
 }
+#copy {
+  font-size: clamp(21px, 6.4vw, 32px);
+  gap: 12px;
+  margin: auto;
+}
+#copy strong {
+  font-weight: 850;
+  letter-spacing: 0.015em;
+}
+small {
+  display: block;
+  color: #656565;
+  font-size: 14px;
+}
+.validity {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fff3bd;
+  border-radius: 14px;
+  text-wrap: balance;
+}
+.validity small {
+  margin-top: 4px;
+  color: #443705;
+}
 .price {
   margin: 22px 0 16px;
   border-top: 2px dashed #ddd;

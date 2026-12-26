@@ -7,8 +7,8 @@
     <title>Рулетка подарков — билайн</title>
     <link rel="icon" href="bee.svg" />
     <link rel="preload" href="assets/onest.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="style.css?v=2" />
-    <script defer src="app.js?v=2"></script>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script defer src="app.js?v=3"></script>
   </head>
   <body>
     <div class="page">
@@ -66,13 +66,25 @@
               <article><b>Вторая SIM-карта</b>0 ₽ при подключении<br />+ 300 бонусных рублей</article>
             </div>
             <div class="cost">Комплект из двух SIM-карт — <b>850&nbsp;₽</b> <s>2&nbsp;000&nbsp;₽</s></div>
-            <button class="primary" id="claim">Узнать условия</button>
+            <button class="primary" id="claim">Забрать приз</button>
           </div>
         </section>
         <section id="coupon" hidden>
-          <h2 tabindex="-1">Условия подключения</h2>
+          <h2 tabindex="-1">Твой промокод</h2>
+          <p>Покажи промокод сотруднику билайна при подключении</p>
           <div class="ticket">
-            <b role="status">Выдача промокодов пока недоступна</b>
+            <button id="copy">
+              <strong></strong
+              ><svg viewBox="0 0 24 24">
+                <rect x="8" y="8" width="13" height="13" rx="3" />
+                <path d="M5 16q-2 0-2-2V6q0-3 3-3h8q2 0 2 2" />
+              </svg>
+            </button>
+            <small id="status" role="status">Нажми, чтобы скопировать</small>
+            <div class="validity">
+              <b>Действует до 30 декабря включительно</b>
+              <small>Сделай скриншот, чтобы не потерять промокод</small>
+            </div>
             <div class="price">Цена комплекта со скидкой<br /><strong>850 ₽</strong> <s>2 000 ₽</s></div>
             <div id="terms">
               <b>«Эксклюзивный хит» · 500 ₽ в месяц</b>
@@ -102,14 +114,14 @@
           <ol>
             <li>Нажми «Крутить рулетку».</li>
             <li>Дождись остановки колёс, чтобы увидеть свои бонусы.</li>
-            <li>Нажми «Узнать условия», чтобы посмотреть стоимость и начисления.</li>
+            <li>Нажми «Забрать приз», чтобы получить промокод и посмотреть условия подключения.</li>
           </ol>
         </div>
         <div id="details">
           <b>Две SIM-карты за 850 ₽</b>
           <p>
             При подключении двух SIM-карт вместе цена комплекта снижается с 2 000 до 850 ₽.
-            Экономия — 1 150 ₽.
+            Экономия — 1 150 ₽. Промокод действует до 30 декабря включительно.
           </p>
         </div>
       </dialog>
