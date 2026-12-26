@@ -110,9 +110,10 @@ async function rotate(wheel, duration, audible = true) {
     return;
   }
   wheel.classList.add("spinning");
-  const stop = wheel === first ? angle - 45 : angle;
-  const initialEnd = `rotate(${stop}deg)`;
-  const animation = disc.animate([{ transform: "rotate(0)" }, { transform: initialEnd }], {
+  // The opening wheel coasts to the boundary, then snaps half a sector to the centre.
+  const approach = wheel === first ? angle - 22.5 : angle;
+  const edge = `rotate(${approach}deg)`;
+  const animation = disc.animate([{ transform: "rotate(0deg)" }, { transform: edge }], {
     duration,
     easing: "cubic-bezier(.23,0,.13,1)",
   });
@@ -120,7 +121,7 @@ async function rotate(wheel, duration, audible = true) {
   function clicks() {
     const progress = animation.effect.getComputedTiming().progress;
     if (progress === null) return;
-    const sector = Math.round((progress * stop) / 45);
+    const sector = Math.round((progress * approach) / 45);
     if (sector !== previous) tick();
     previous = sector;
     requestAnimationFrame(clicks);
@@ -128,19 +129,11 @@ async function rotate(wheel, duration, audible = true) {
   if (audible) clicks();
   await animation.finished;
   if (wheel === first) {
-    disc.style.transform = initialEnd;
-    await pause(460);
-    const nudge = disc.animate(
-      [
-        { transform: initialEnd, easing: "cubic-bezier(.42,0,.2,1)" },
-        { transform: `rotate(${angle + 1.5}deg)`, offset: 0.82, easing: "ease-in-out" },
-        { transform: end },
-      ],
-      { duration: 1050 },
-    );
-    await pause(375);
-    tick();
-    await nudge.finished;
+    if (audible && previous !== angle / 45) tick();
+    await disc.animate([{ transform: edge }, { transform: end }], {
+      duration: 230,
+      easing: "cubic-bezier(.14,.72,.24,1)",
+    }).finished;
   }
   disc.style.transform = end;
   wheel.classList.remove("spinning");
@@ -159,7 +152,7 @@ const spin = $("#spin");
 spin.onclick = async () => {
   spin.disabled = true;
   $("#spin span").textContent = "Крутим…";
-  await rotate(first, 4350);
+  await rotate(first, 5050);
   $("#spin span").textContent = "БОНУС!";
   celebrate();
   await pause(950);
